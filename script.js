@@ -30,8 +30,6 @@ body {
   font-family: "Playfair Display", serif;
 }
 
-/* Hoa văn bốn góc */
-
 .decorations {
   position: fixed;
   inset: 0;
@@ -79,8 +77,6 @@ body {
   }
 }
 
-/* Phong bì */
-
 .container {
   position: relative;
   perspective: 1000px;
@@ -115,8 +111,6 @@ body {
   height: 100%;
 }
 
-/* Nắp phong bì */
-
 .flap {
   position: absolute;
   inset: 0;
@@ -133,8 +127,6 @@ body {
   transform: rotateX(180deg);
   z-index: 1;
 }
-
-/* Mặt trước */
 
 .envelope-front {
   position: absolute;
@@ -193,8 +185,6 @@ body {
   box-shadow: 2px 3px 7px rgba(100, 40, 55, 0.35);
 }
 
-/* Lá thư */
-
 .letter {
   position: absolute;
   left: 5%;
@@ -247,8 +237,6 @@ body {
   font-size: 32px;
 }
 
-/* Hiệu ứng mở thư */
-
 .envelope-wrapper.open .letter {
   animation: extractLetter 1.8s ease forwards;
 }
@@ -278,8 +266,6 @@ body {
   }
 }
 
-/* Dòng hướng dẫn */
-
 .hint {
   position: absolute;
   bottom: -60px;
@@ -304,8 +290,6 @@ body {
     opacity: 0.9;
   }
 }
-
-/* Điện thoại */
 
 @media (max-width: 600px) {
   .envelope-wrapper {
