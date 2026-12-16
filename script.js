@@ -1,373 +1,106 @@
-:root {
-  --pink: #e8a9b8;
-  --pink-light: #f7cbd5;
-  --pink-dark: #b95f78;
-  --paper: #fff8fa;
-  --text: #68424d;
-  --shadow: rgba(160, 75, 100, 0.3);
+const envelope = document.getElementById("envelope");
+const music = document.getElementById("music");
+
+const detail = "<ul><li><b>Thời gian:</b> Từ 08:15, ngày 26 tháng 12 năm 2026</li><li><b>Địa điểm:</b> Học viện Ngân hàng, số 12 Chùa Bộc, Hà Nội</li></ul>";
+
+function invitation(name, paragraphs) {
+  return {
+    name: name,
+    message: paragraphs.map(function (p) { return "<p>" + p + "</p>"; }).join("") + detail
+  };
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+const invitations = {
+  ba: invitation("Bà", [
+    "Bà là người đã chăm lo cho mp từ những ngày mp còn nhỏ. Nhờ có tình yêu thương và sự chăm sóc của bà mà mp mới có thể trưởng thành như ngày hôm nay. Mp biết ơn và yêu bà rất nhiều!",
+    "Trân trọng mời bà đến tham dự và lưu giữ cùng mp những kỷ niệm đẹp trong ngày tốt nghiệp."
+  ]),
 
-body {
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
+  bo: invitation("Bố", [
+    "Bố thường hay mắng mp nhưng mp biết đằng sau những lời mắng ấy luôn là tình yêu thương và sự lo lắng. Bố lúc nào cũng âm thầm ủng hộ, giúp đỡ và dõi theo mp. Cảm ơn bố vì đã luôn là chỗ dựa vững chắc của mp!",
+    "Mp rất mong bố sẽ có mặt trong ngày tốt nghiệp và cùng mp lưu giữ khoảnh khắc đặc biệt này."
+  ]),
 
-  background: radial-gradient(
-    circle,
-    #fff0f4 0%,
-    #f4c4cf 50%,
-    #db91a6 100%
-  );
+  panh: invitation("Panh", [
+    "Chúng mình quen nhau từ bé, từng chuyển trường, từng cãi nhau nhưng cuối cùng vẫn luôn là bạn của nhau. Cảm ơn Panh vì đã cùng mp đi qua thật nhiều năm tháng và vẫn giữ tình bạn này đến tận bây giờ!",
+    "Trân trọng mời Panh đến tham dự ngày tốt nghiệp và cùng mp lưu giữ thêm một kỷ niệm thật đẹp nhé!"
+  ]),
 
-  font-family: "Playfair Display", serif;
-}
+  thao: invitation("Thảo", [
+    "Từ những ngày quen nhau ở ký túc xá, chúng mình đã cùng nhau trải qua biết bao chuyện vui buồn. Mp luôn trân trọng tình bạn này và cảm thấy thật may mắn vì đã gặp được Thảo trong những năm tháng đại học. Cảm ơn Thảo vì đã luôn ở bên mp!",
+    "Trân trọng mời Thảo đến tham dự ngày tốt nghiệp của mp nhé!"
+  ]),
 
-.decorations {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-}
+  trunggia: invitation("Mọi người", [
+    "Từ những năm cấp 3 đến tận bây giờ, chúng ta vẫn luôn giữ được tình cảm và sự gắn bó đặc biệt. Cảm ơn mọi người vì đã cùng nhau tạo nên thật nhiều kỷ niệm đẹp và luôn mang đến cho mp cảm giác thân thương như một gia đình!",
+    "Rất mong mọi người sẽ đến chung vui và chụp cùng mp những bức ảnh thật đẹp trong ngày tốt nghiệp."
+  ]),
 
-.corner {
-  position: absolute;
-  font-size: 42px;
-  color: var(--pink-dark);
-  opacity: 0.55;
-  animation: float 4s ease-in-out infinite;
-}
+  anhbeo: invitation("Anh béo", [
+    "Cảm ơn anh vì đã luôn đồng hành và có mặt trong những ngày trọng đại của em. Dù anh hơi khó tính, hay cằn nhằn và đôi khi rất ghê gớm, nhưng em biết tất cả đều xuất phát từ sự yêu thương và lo lắng cho em. Em thật sự rất trân trọng anh!",
+    "Em mong anh sẽ đến chung vui và chứng kiến khoảnh khắc đặc biệt này cùng em."
+  ]),
 
-.top-left {
-  top: 45px;
-  left: 50px;
-}
+  chichun: invitation("Chị Chún", [
+    "Từ khi đi làm, em cảm thấy mình thật may mắn vì đã gặp được một người như chị. Cảm ơn chị vì đã luôn yêu thương, chỉ bảo, giúp đỡ và đồng hành cùng em. Em sẽ luôn trân trọng tình cảm đặc biệt này!",
+    "Em rất mong chị sẽ đến tham dự và lưu giữ cùng em những kỷ niệm thật đẹp trong ngày tốt nghiệp."
+  ]),
 
-.top-right {
-  top: 45px;
-  right: 50px;
-  animation-delay: 1s;
-}
+  manh: invitation("Mánh", [
+    "Mánh là một người mà mp thương và yêu rất nhiều. Cảm ơn m vì đã xuất hiện trong cuộc đời mp, cùng mp làm việc, cùng mp trải qua nhiều chuyện và luôn cố gắng thấu hiểu mp.",
+    "Mp thật sự trân trọng sự đồng hành và tình cảm mà m dành cho mp. Cảm ơn m vì đã luôn ở đó, để những năm tháng của mp trở nên ý nghĩa và đáng nhớ hơn rất nhiều!",
+    "Mp rất mong Mánh sẽ đến chung vui và lưu giữ cùng mp kỷ niệm đặc biệt trong ngày tốt nghiệp nhé!"
+  ]),
 
-.bottom-left {
-  bottom: 45px;
-  left: 50px;
-  animation-delay: 2s;
-}
+  ngocminh: invitation("Ngọc Minh", [
+    "Mp luôn cảm thấy giữa mp và m có một mối quan hệ rất đặc biệt. Vì vậy, mp thật lòng luôn muốn giúp đỡ và đồng hành cùng m khi m cần. Cảm ơn m vì đã xuất hiện và trở thành một người quan trọng trong cuộc sống của mp!",
+    "Mp rất mong m sẽ đến tham dự ngày tốt nghiệp và cùng mp lưu giữ kỷ niệm này nhé!"
+  ]),
 
-.bottom-right {
-  right: 50px;
-  bottom: 45px;
-  animation-delay: 3s;
-}
+  nckh: invitation("Chị Trang, Thảo Trang, Kim Quyên và em Ánh", [
+    "Cảm ơn mọi người vì đã cùng mp đồng hành trong một chặng đường thật đáng nhớ. Chúng ta đã cùng nhau cố gắng, hỗ trợ và trải qua rất nhiều kỷ niệm. Mp thật sự trân trọng tình cảm của mọi người!",
+    "Trân trọng mời mọi người đến tham dự và lưu giữ những kỷ niệm đẹp trong ngày tốt nghiệp của mp nhé!"
+  ]),
 
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0) rotate(-5deg);
+  emngoc: invitation("Em Ngọc", [
+    "Cảm ơn em vì đã luôn đồng hành, hỗ trợ và giúp đỡ chị trong suốt thời gian qua. Chị rất trân trọng sự nhiệt tình, tình cảm và những điều em đã dành cho chị. Nhờ có em mà chặng đường hoạt động của chị trở nên ý nghĩa hơn rất nhiều!",
+    "Chị rất mong em sẽ đến chung vui và lưu giữ cùng chị những kỷ niệm đẹp trong ngày tốt nghiệp."
+  ]),
+
+  phuonganh: invitation("Chị Phương Anh", [
+    "Sau một chặng đường dài học tập và cố gắng, cuối cùng em cũng đã chính thức tốt nghiệp rồi! Em rất vui và muốn chia sẻ khoảnh khắc đặc biệt này với những người đã luôn yêu thương, quan tâm và xuất hiện trong cuộc đời em.",
+    "Em rất mong chị sẽ sắp xếp thời gian đến tham dự, chung vui và cùng em lưu giữ những kỷ niệm thật đẹp trong ngày tốt nghiệp nhé!"
+  ]),
+
+  an: invitation("Anh An", [
+    "Sau bao ngày tháng học tập và cố gắng, cuối cùng em cũng đã hoàn thành chặng đường đại học và chính thức tốt nghiệp rồi! Em muốn gửi lời thông báo đặc biệt này đến anh và rất mong anh sẽ đến chung vui cùng em.",
+    "Sự có mặt của anh trong ngày ý nghĩa này chắc chắn sẽ khiến niềm vui tốt nghiệp của em trở nên trọn vẹn và đáng nhớ hơn rất nhiều!"
+  ]),
+
+  tuyet: invitation("Chị Tuyết", [
+    "Sau một chặng đường dài học tập, cố gắng và trưởng thành, cuối cùng em cũng đã chính thức tốt nghiệp rồi! Em rất vui vì có thể chia sẻ cột mốc đặc biệt này với những người mà em luôn yêu quý và trân trọng.",
+    "Em rất mong chị sẽ đến tham dự, chung vui và cùng em lưu giữ một kỷ niệm thật đẹp trong ngày tốt nghiệp nhé!"
+  ]),
+
+  chuot: invitation("Anh Chuột", [
+    "Sau bao năm học tập và nỗ lực, cuối cùng em cũng đã hoàn thành chặng đường đại học và chính thức tốt nghiệp rồi! Em muốn gửi lời thông báo này đến anh và hy vọng anh sẽ đến chung vui cùng em trong ngày đặc biệt này.",
+    "Sự có mặt của anh sẽ là một điều rất ý nghĩa, giúp niềm vui tốt nghiệp của em trở nên trọn vẹn hơn!"
+  ])
+};
+
+const params = new URLSearchParams(window.location.search);
+const code = params.get("to") || "ba";
+const selected = invitations[code] || invitations.ba;
+
+document.getElementById("recipient").textContent = selected.name;
+document.getElementById("letterTitle").textContent = "Dear " + selected.name + ",";
+document.getElementById("letterMessage").innerHTML = selected.message;
+
+envelope.addEventListener("click", function () {
+  if (!envelope.classList.contains("open")) {
+    envelope.classList.add("open");
+    music.play().catch(function () {
+      console.log("Trình duyệt chưa cho phép phát nhạc");
+    });
   }
-
-  50% {
-    transform: translateY(12px) rotate(5deg);
-  }
-}
-
-.container {
-  position: relative;
-  perspective: 1000px;
-}
-
-.envelope-wrapper {
-  position: relative;
-  width: 550px;
-  height: 350px;
-
-  cursor: pointer;
-  border: 2px solid rgba(185, 95, 120, 0.35);
-  border-radius: 8px;
-  background: var(--pink);
-  box-shadow: 0 20px 40px var(--shadow);
-
-  transition: transform 0.6s;
-}
-
-.envelope-wrapper:hover:not(.open) {
-  transform: translateY(-10px);
-}
-
-.envelope-wrapper.open {
-  transform: translateY(130px) scale(0.9);
-  cursor: default;
-}
-
-.envelope {
-  position: relative;
-  width: 100%;
-  height: 100%;
-}
-
-.flap {
-  position: absolute;
-  inset: 0;
-
-  background: var(--pink-light);
-  clip-path: polygon(0 0, 50% 50%, 100% 0);
-
-  transform-origin: center top;
-  transition: transform 0.5s;
-  z-index: 4;
-}
-
-.envelope-wrapper.open .flap {
-  transform: rotateX(180deg);
-  z-index: 1;
-}
-
-.envelope-front {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-
-  padding: 40px;
-  border-radius: 8px;
-  background: var(--pink);
-}
-
-.labels {
-  position: absolute;
-  bottom: 40px;
-  left: 40px;
-  color: #fff8fa;
-}
-
-.label-tag {
-  display: block;
-  font-size: 13px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  opacity: 0.9;
-}
-
-.name {
-  display: block;
-  margin-top: 5px;
-  font-size: 30px;
-  font-weight: 500;
-}
-
-.wax-seal {
-  position: absolute;
-  right: 40px;
-  bottom: 30px;
-
-  width: 52px;
-  height: 52px;
-
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    #d87991 0%,
-    #a94361 100%
-  );
-
-  color: #ffe9ee;
-  font-size: 14px;
-  font-weight: bold;
-  box-shadow: 2px 3px 7px rgba(100, 40, 55, 0.35);
-}
-
-.letter {
-  position: absolute;
-  left: 5%;
-  bottom: 5%;
-  width: 90%;
-  height: 90%;
-
-  padding: 30px 40px;
-  overflow: hidden;
-
-  color: var(--text);
-  background: var(--paper);
-  box-shadow: 0 -5px 15px rgba(150, 70, 90, 0.15);
-  z-index: 2;
-}
-
-.letter-content {
-  line-height: 1.6;
-}
-
-.letter h1 {
-  margin-bottom: 20px;
-  padding-bottom: 10px;
-
-  font-size: 25px;
-  color: var(--pink-dark);
-  border-bottom: 1px solid rgba(185, 95, 120, 0.2);
-}
-
-.letter-text {
-  font-size: 16px;
-}
-
-.letter-text p {
-  margin-bottom: 15px;
-}
-
-.letter-text ul {
-  margin: 15px 0 0 20px;
-}
-
-.letter-footer {
-  margin-top: 30px;
-  text-align: right;
-}
-
-.signature {
-  color: var(--pink-dark);
-  font-family: "Dancing Script", cursive;
-  font-size: 32px;
-}
-
-.envelope-wrapper.open .letter {
-  animation: extractLetter 1.8s ease forwards;
-}
-
-@keyframes extractLetter {
-  0% {
-    transform: translateY(0);
-    height: 90%;
-  }
-
-  45% {
-    transform: translateY(-370px);
-    height: 90%;
-  }
-
-  50% {
-    transform: translateY(-370px);
-    z-index: 6;
-  }
-
-  100% {
-    transform: translateY(-20px);
-    height: 580px;
-    z-index: 6;
-    border-radius: 80px / 20px;
-    box-shadow: 0 40px 50px rgba(150, 70, 90, 0.35);
-  }
-}
-
-.hint {
-  position: absolute;
-  bottom: -60px;
-  left: 50%;
-  transform: translateX(-50%);
-
-  color: var(--pink-dark);
-  font-size: 14px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  white-space: nowrap;
-
-  animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-  0%, 100% {
-    opacity: 0.4;
-  }
-
-  50% {
-    opacity: 0.9;
-  }
-}
-
-@media (max-width: 600px) {
-  .envelope-wrapper {
-    width: 340px;
-    height: 230px;
-  }
-
-  .envelope-front {
-    padding: 25px;
-  }
-
-  .labels {
-    bottom: 25px;
-    left: 25px;
-  }
-
-  .name {
-    font-size: 21px;
-  }
-
-  .wax-seal {
-    right: 25px;
-    bottom: 15px;
-    width: 42px;
-    height: 42px;
-  }
-
-  .letter {
-    padding: 25px 20px;
-    overflow-y: auto;
-  }
-
-  .letter h1 {
-    font-size: 20px;
-  }
-
-  .letter-text {
-    font-size: 14px;
-  }
-
-  .corner {
-    font-size: 30px;
-  }
-
-  .top-left {
-    top: 20px;
-    left: 20px;
-  }
-
-  .top-right {
-    top: 20px;
-    right: 20px;
-  }
-
-  .bottom-left {
-    bottom: 20px;
-    left: 20px;
-  }
-
-  .bottom-right {
-    right: 20px;
-    bottom: 20px;
-  }
-
-  @keyframes extractLetter {
-    0% {
-      transform: translateY(0);
-      height: 90%;
-    }
-
-    45% {
-      transform: translateY(-240px);
-    }
-
-    100% {
-      transform: translateY(-10px);
-      height: 560px;
-      border-radius: 60px / 15px;
-    }
-  }
-}
+});
