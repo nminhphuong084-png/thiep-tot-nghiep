@@ -1,0 +1,307 @@
+:root {
+  --green: #1a4d2e;
+  --green-light: #2d5a3f;
+  --gold: #c5a059;
+  --paper: #fdf5e6;
+  --shadow: rgba(0, 0, 0, 0.35);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+
+  background: radial-gradient(
+    circle,
+    #2d5a3f 0%,
+    #0d2617 100%
+  );
+
+  font-family: "Playfair Display", serif;
+}
+
+.decorations {
+  position: fixed;
+  top: 40px;
+  left: 40px;
+  font-size: 45px;
+  color: var(--gold);
+  opacity: 0.7;
+}
+
+.container {
+  perspective: 1000px;
+}
+
+.envelope-wrapper {
+  position: relative;
+  width: 550px;
+  height: 350px;
+  cursor: pointer;
+
+  background: var(--green);
+  border: 2px solid rgba(197, 160, 89, 0.3);
+  border-radius: 5px;
+  box-shadow: 0 20px 40px var(--shadow);
+
+  transition: transform 0.6s;
+}
+
+.envelope-wrapper:hover:not(.open) {
+  transform: translateY(-10px);
+}
+
+.envelope-wrapper.open {
+  transform: translateY(130px) scale(0.9);
+  cursor: default;
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* Nắp phong bì */
+
+.flap {
+  position: absolute;
+  inset: 0;
+
+  background: var(--green-light);
+  clip-path: polygon(0 0, 50% 50%, 100% 0);
+
+  transform-origin: center top;
+  transition: transform 0.5s;
+  z-index: 4;
+}
+
+.envelope-wrapper.open .flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+/* Mặt trước phong bì */
+
+.envelope-front {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+
+  padding: 40px;
+  background: var(--green);
+}
+
+.labels {
+  position: absolute;
+  bottom: 40px;
+  left: 40px;
+  color: var(--gold);
+}
+
+.label-tag {
+  display: block;
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.name {
+  display: block;
+  margin-top: 5px;
+  font-size: 30px;
+}
+
+.wax-seal {
+  position: absolute;
+  right: 40px;
+  bottom: 30px;
+
+  width: 50px;
+  height: 50px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: 50%;
+  background: radial-gradient(circle, #b00000, #650000);
+  color: #ffd700;
+  font-weight: bold;
+}
+
+/* Lá thư */
+
+.letter {
+  position: absolute;
+  left: 5%;
+  bottom: 5%;
+  width: 90%;
+  height: 90%;
+
+  padding: 30px 40px;
+  overflow: hidden;
+
+  color: #2c3e50;
+  background: var(--paper);
+  box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+
+.letter-content {
+  line-height: 1.6;
+}
+
+.letter h1 {
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+
+  font-size: 25px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+}
+
+.letter-text {
+  font-size: 17px;
+}
+
+.letter-text p {
+  margin-bottom: 15px;
+}
+
+.letter-text ul {
+  margin-left: 20px;
+}
+
+.letter-footer {
+  margin-top: 30px;
+  text-align: right;
+}
+
+.signature {
+  color: var(--green);
+  font-family: "Dancing Script", cursive;
+  font-size: 30px;
+}
+
+/* Hiệu ứng kéo thư ra */
+
+.envelope-wrapper.open .letter {
+  animation: extractLetter 1.8s ease forwards;
+}
+
+@keyframes extractLetter {
+  0% {
+    transform: translateY(0);
+    height: 90%;
+  }
+
+  45% {
+    transform: translateY(-370px);
+    height: 90%;
+  }
+
+  50% {
+    transform: translateY(-370px);
+    z-index: 6;
+  }
+
+  100% {
+    transform: translateY(-20px);
+    height: 580px;
+    z-index: 6;
+    border-radius: 80px / 20px;
+    box-shadow: 0 40px 50px rgba(0, 0, 0, 0.4);
+  }
+}
+
+.hint {
+  position: absolute;
+  bottom: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  color: var(--gold);
+  letter-spacing: 2px;
+  font-size: 14px;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 0.9;
+  }
+}
+
+/* Giao diện điện thoại */
+
+@media (max-width: 600px) {
+  .envelope-wrapper {
+    width: 340px;
+    height: 230px;
+  }
+
+  .name {
+    font-size: 21px;
+  }
+
+  .envelope-front {
+    padding: 25px;
+  }
+
+  .labels {
+    left: 25px;
+    bottom: 25px;
+  }
+
+  .wax-seal {
+    right: 25px;
+    bottom: 15px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .letter {
+    padding: 25px 20px;
+    overflow-y: auto;
+  }
+
+  .letter h1 {
+    font-size: 20px;
+  }
+
+  .letter-text {
+    font-size: 15px;
+  }
+
+  @keyframes extractLetter {
+    0% {
+      transform: translateY(0);
+      height: 90%;
+    }
+
+    45% {
+      transform: translateY(-240px);
+    }
+
+    100% {
+      transform: translateY(-10px);
+      height: 560px;
+      border-radius: 60px / 15px;
+    }
+  }
+}
